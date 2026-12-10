@@ -15,8 +15,16 @@ export function patchSiteRuntime(source) {
   return source;
 }
 
+export function patchSiteWorker(source) {
+  const supported = "['0.3.0','0.3.1','0.3.2','0.3.3']";
+  if (source.split(supported).length !== 2) throw new Error('Shared core version check changed; review the dependency update');
+  return source.replace(supported, "['0.3.0','0.3.1','0.3.2','0.3.3','0.4.2']");
+}
+
 export function patchRpcRuntime(source) {
   const changes = [
+    ["          await this.request({t:'room.create',mode:'solo',difficulty:payload.difficulty||'ABYSS'});",
+      "          const supportedContent=this.site.index.app==='0.4.2'?{version:'act2autochess',plugins:[]}:{};\n          await this.request({t:'room.create',mode:'solo',difficulty:payload.difficulty||'ABYSS',...supportedContent});\n          if(this.site.index.app==='0.4.2') {\n            await this.quiet(signal);\n            if(!this.room||this.room.version||this.room.content?.vanilla!==true||this.room.content.cs!==this.site.index.cs)throw new Error('Room content is not the supported vanilla set; use ark_finish to leave');\n          }"],
     ["if(JSON.stringify(this[key])!==JSON.stringify(value)){this[key]=value;this.revision++;}",
       "if(JSON.stringify(this[key])!==JSON.stringify(value)){const unchanged=key==='pub'&&sameDecisionPublic(this.pub,value,this.myId,this.own);this[key]=value;if(!unchanged)this.revision++;}"],
     ['request(message) {', 'request(message,expectedRevision,signal) {'],
