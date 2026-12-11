@@ -122,3 +122,32 @@ test('abort while queued never sends or retries',async()=>{
   await new Promise(resolve=>setImmediate(resolve));controller.abort(new Error('cancelled'));unblock();
   await assert.rejects(pending,/cancelled/);assert.equal(sent.length,0);assert.equal(client.uncertain,true);
 });
+
+for (const [app,room,accepted] of [
+  ['0.3.3',null,true],
+  ['0.4.2',{content:{vanilla:true,cs:'expected'}},true],
+  ['0.4.2',{version:'act3autochess@V3_1_1',content:{vanilla:true,cs:'expected'}},false],
+  ['0.4.2',{content:{vanilla:false,cs:'expected'}},false],
+  ['0.4.2',{content:{vanilla:true,cs:'other'}},false],
+  ['0.4.2',null,false],
+]) test('solo start checks content before room.start '+JSON.stringify([app,room]),async()=>{
+  const {client,sent}=fixture({send(c,message){
+    if(message.t==='room.create')c.room=room;
+    return {t:'ok'};
+  }});
+  client.room=null;
+  client.site.send=()=>{};
+  client.site.index={app,cs:'expected'};
+  client.view=async()=>({});
+  const start=client.call({op:'start',difficulty:'ABYSS'});
+  if(accepted)await start;
+  else await assert.rejects(start,/not the supported vanilla set/);
+  assert.deepEqual(sent.map(m=>m.t),accepted?['room.create','room.start']:['room.create']);
+  if(app==='0.4.2'){
+    assert.equal(sent[0].version,'act2autochess');
+    assert.deepEqual(sent[0].plugins,[]);
+  }else{
+    assert.ok(!('version' in sent[0]));
+    assert.ok(!('plugins' in sent[0]));
+  }
+});

@@ -40969,7 +40969,12 @@ var GameClient = class {
           if (this.room?.version) throw new Error("Historical-version rooms are not supported by this client; use the default version");
           await this.request({ t: "room.ready", ready: true });
         } else {
-          await this.request({ t: "room.create", mode: "solo", difficulty: payload.difficulty || "ABYSS" });
+          const supportedContent = this.site.index.app === "0.4.2" ? { version: "act2autochess", plugins: [] } : {};
+          await this.request({ t: "room.create", mode: "solo", difficulty: payload.difficulty || "ABYSS", ...supportedContent });
+          if (this.site.index.app === "0.4.2") {
+            await this.quiet(signal);
+            if (!this.room || this.room.version || this.room.content?.vanilla !== true || this.room.content.cs !== this.site.index.cs) throw new Error("Room content is not the supported vanilla set; use ark_finish to leave");
+          }
           await this.request({ t: "room.start" });
         }
         await this.settle(signal, void 0, true);
@@ -41258,7 +41263,7 @@ async function withProgress(extra, run, intervalMs = 15e3) {
 // package.json
 var package_default = {
   name: "ark-play-codex",
-  version: "0.2.3",
+  version: "0.2.4",
   private: true,
   type: "module",
   license: "GPL-3.0-or-later",
