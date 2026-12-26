@@ -15,12 +15,6 @@ export function patchSiteRuntime(source) {
   return source;
 }
 
-export function patchSiteWorker(source) {
-  const supported = "['0.3.0','0.3.1','0.3.2','0.3.3']";
-  if (source.split(supported).length !== 2) throw new Error('Shared core version check changed; review the dependency update');
-  return source.replace(supported, "['0.3.0','0.3.1','0.3.2','0.3.3','0.4.2']");
-}
-
 export function patchRpcRuntime(source) {
   const changes = [
     ["          await this.request({t:'room.create',mode:'solo',difficulty:payload.difficulty||'ABYSS'});",
@@ -32,10 +26,9 @@ export function patchRpcRuntime(source) {
       "      signal?.throwIfAborted();\n      if(expectedRevision!==undefined&&(expectedRevision!==this.revision||this.uncertain||this.roomClosed||this.replaced||this.sessionLost||this.siteError||!canAct(this.pub,this.own,this.myId,this.result)))throw Object.assign(new Error('Local decision changed before send'),{code:'LOCAL_STATE_CHANGED'});\n      return await new Promise((resolve,reject)=>{\n        const timer=setTimeout"],
     ['      const executed=[];let readyRound;',
       '      // Consume the batch token even if an ack has no state push; old batches cannot replay.\n      this.revision++;\n      const executed=[];let readyRound;'],
-    ['        const phase=this.pub.phase,round=this.pub.round,message=this.normalize(step.action);',
-      '        const expectedRevision=this.revision,choiceId=this.own?.personalChoice?.id;\n        const phase=this.pub.phase,round=this.pub.round,message=this.normalize(step.action);'],
+    ['        const phase=this.pub.phase,round=this.pub.round,message=messages[i];',
+      '        const expectedRevision=this.revision;\n        const phase=this.pub.phase,round=this.pub.round,message=messages[i];\n        const invalid=await this.site.request("validate",{message});\n        if(invalid)throw new Error("Unsupported native intent: "+invalid);'],
     ['await this.request(message);executed.push', 'await this.request(message,expectedRevision,signal);executed.push'],
-    ['if(readyRound!==undefined||this.pub.phase!==phase', 'if(choiceId!==this.own?.personalChoice?.id||readyRound!==undefined||this.pub.phase!==phase'],
   ];
   for (const [before, after] of changes) {
     if (source.split(before).length !== 2) throw new Error('Shared core concurrency patch no longer matches; review the dependency update');
