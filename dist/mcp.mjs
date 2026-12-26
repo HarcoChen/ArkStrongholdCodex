@@ -2237,10 +2237,10 @@ var require_resolve = __commonJS({
       }
       return count;
     }
-    function getFullPath(resolver, id = "", normalize) {
+    function getFullPath(resolver, id2 = "", normalize) {
       if (normalize !== false)
-        id = normalizeId(id);
-      const p = resolver.parse(id);
+        id2 = normalizeId(id2);
+      const p = resolver.parse(id2);
       return _getFullPath(resolver, p);
     }
     exports.getFullPath = getFullPath;
@@ -2250,13 +2250,13 @@ var require_resolve = __commonJS({
     }
     exports._getFullPath = _getFullPath;
     var TRAILING_SLASH_HASH = /#\/?$/;
-    function normalizeId(id) {
-      return id ? id.replace(TRAILING_SLASH_HASH, "") : "";
+    function normalizeId(id2) {
+      return id2 ? id2.replace(TRAILING_SLASH_HASH, "") : "";
     }
     exports.normalizeId = normalizeId;
-    function resolveUrl(resolver, baseId, id) {
-      id = normalizeId(id);
-      return resolver.resolve(baseId, id);
+    function resolveUrl(resolver, baseId, id2) {
+      id2 = normalizeId(id2);
+      return resolver.resolve(baseId, id2);
     }
     exports.resolveUrl = resolveUrl;
     var ANCHOR = /^[a-z_][-a-z0-9._]*$/i;
@@ -3026,8 +3026,8 @@ var require_compile = __commonJS({
       if (Object.keys(root.schema).length > 0 && refPath === baseId) {
         return getJsonPointer.call(this, p, root);
       }
-      const id = (0, resolve_1.normalizeId)(refPath);
-      const schOrRef = this.refs[id] || this.schemas[id];
+      const id2 = (0, resolve_1.normalizeId)(refPath);
+      const schOrRef = this.refs[id2] || this.schemas[id2];
       if (typeof schOrRef == "string") {
         const sch = resolveSchema.call(this, root, schOrRef);
         if (typeof (sch === null || sch === void 0 ? void 0 : sch.schema) !== "object")
@@ -3038,7 +3038,7 @@ var require_compile = __commonJS({
         return;
       if (!schOrRef.validate)
         compileSchema.call(this, schOrRef);
-      if (id === (0, resolve_1.normalizeId)(ref)) {
+      if (id2 === (0, resolve_1.normalizeId)(ref)) {
         const { schema } = schOrRef;
         const { schemaId } = this.opts;
         const schId = schema[schemaId];
@@ -4521,15 +4521,15 @@ var require_core = __commonJS({
             this.addSchema(sch, void 0, _meta, _validateSchema);
           return this;
         }
-        let id;
+        let id2;
         if (typeof schema === "object") {
           const { schemaId } = this.opts;
-          id = schema[schemaId];
-          if (id !== void 0 && typeof id != "string") {
+          id2 = schema[schemaId];
+          if (id2 !== void 0 && typeof id2 != "string") {
             throw new Error(`schema ${schemaId} must be string`);
           }
         }
-        key = (0, resolve_1.normalizeId)(key || id);
+        key = (0, resolve_1.normalizeId)(key || id2);
         this._checkUnique(key);
         this.schemas[key] = this._addSchema(schema, _meta, key, _validateSchema, true);
         return this;
@@ -4608,11 +4608,11 @@ var require_core = __commonJS({
           case "object": {
             const cacheKey = schemaKeyRef;
             this._cache.delete(cacheKey);
-            let id = schemaKeyRef[this.opts.schemaId];
-            if (id) {
-              id = (0, resolve_1.normalizeId)(id);
-              delete this.schemas[id];
-              delete this.refs[id];
+            let id2 = schemaKeyRef[this.opts.schemaId];
+            if (id2) {
+              id2 = (0, resolve_1.normalizeId)(id2);
+              delete this.schemas[id2];
+              delete this.refs[id2];
             }
             return this;
           }
@@ -4719,10 +4719,10 @@ var require_core = __commonJS({
         }
       }
       _addSchema(schema, meta3, baseId, validateSchema = this.opts.validateSchema, addSchema = this.opts.addUsedSchema) {
-        let id;
+        let id2;
         const { schemaId } = this.opts;
         if (typeof schema == "object") {
-          id = schema[schemaId];
+          id2 = schema[schemaId];
         } else {
           if (this.opts.jtd)
             throw new Error("schema must be object");
@@ -4732,7 +4732,7 @@ var require_core = __commonJS({
         let sch = this._cache.get(schema);
         if (sch !== void 0)
           return sch;
-        baseId = (0, resolve_1.normalizeId)(id || baseId);
+        baseId = (0, resolve_1.normalizeId)(id2 || baseId);
         const localRefs = resolve_1.getSchemaRefs.call(this, schema, baseId);
         sch = new compile_1.SchemaEnv({ schema, schemaId, meta: meta3, baseId, localRefs });
         this._cache.set(sch.schema, sch);
@@ -4745,9 +4745,9 @@ var require_core = __commonJS({
           this.validateSchema(schema, true);
         return sch;
       }
-      _checkUnique(id) {
-        if (this.schemas[id] || this.refs[id]) {
-          throw new Error(`schema with key or id "${id}" already exists`);
+      _checkUnique(id2) {
+        if (this.schemas[id2] || this.refs[id2]) {
+          throw new Error(`schema with key or id "${id2}" already exists`);
         }
       }
       _compileSchemaEnv(sch) {
@@ -18191,15 +18191,15 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     const syms = normalized.symbolKeys;
     const doc = new Doc(["payload", "ctx"], { shape, inst, memo: memo2, syms });
     const parseStr = (k) => `shape[${k}]._zod.run({ value: input[${k}], issues: [] }, ctx)`;
-    const prefixStr = (id, k) => `
-          let ${id}_ab = false;
-          for (let i = 0; i < ${id}.issues.length; i++) {
-            const iss = ${id}.issues[i];
+    const prefixStr = (id2, k) => `
+          let ${id2}_ab = false;
+          for (let i = 0; i < ${id2}.issues.length; i++) {
+            const iss = ${id2}.issues[i];
             iss.path = iss.path ? [${k}, ...iss.path] : [${k}];
             payload.issues.push(iss);
-            if (iss.continue !== true) ${id}_ab = true;
+            if (iss.continue !== true) ${id2}_ab = true;
           }
-          if (${id}_ab && ctx && ctx.abortEarly) {
+          if (${id2}_ab && ctx && ctx.abortEarly) {
             payload.value = newResult;
             return payload;
           }`;
@@ -18213,34 +18213,34 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     for (const key of normalized.allKeys) {
       if (key === "__proto__")
         continue;
-      const id = ids[key];
+      const id2 = ids[key];
       const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : esc(key);
       const isPresent = `${k} in input`;
       const schema = shape[key];
       const optin = schema?._zod?.optin;
       const isOptionalIn = optin !== void 0;
       const isOptionalOut = schema?._zod?.optout === "optional";
-      doc.write(`const ${id} = ${parseStr(k)};`);
+      doc.write(`const ${id2} = ${parseStr(k)};`);
       if (isOptionalIn && isOptionalOut) {
-        const assign = optin === "optional" ? `${id}_present` : `${id}.value !== undefined || ${id}_present`;
+        const assign = optin === "optional" ? `${id2}_present` : `${id2}.value !== undefined || ${id2}_present`;
         doc.write(`
-        const ${id}_present = ${isPresent};
-        if (!${id}.issues.length || ${id}_present) {
-          if (${id}.issues.length) {${prefixStr(id, k)}
+        const ${id2}_present = ${isPresent};
+        if (!${id2}.issues.length || ${id2}_present) {
+          if (${id2}.issues.length) {${prefixStr(id2, k)}
           }
 
           if (${assign}) {
-            newResult[${k}] = ${id}.value;
+            newResult[${k}] = ${id2}.value;
           }
         }
 
       `);
       } else if (!isOptionalIn) {
         doc.write(`
-        const ${id}_present = ${isPresent};
-        if (${id}.issues.length) {${prefixStr(id, k)}
+        const ${id2}_present = ${isPresent};
+        if (${id2}.issues.length) {${prefixStr(id2, k)}
         }
-        if (!${id}_present && !${id}.issues.length) {
+        if (!${id2}_present && !${id2}.issues.length) {
           payload.issues.push({
             code: "invalid_type",
             expected: "nonoptional",
@@ -18253,22 +18253,22 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
           }
         }
 
-        if (${id}_present) {
-          newResult[${k}] = ${id}.value;
+        if (${id2}_present) {
+          newResult[${k}] = ${id2}.value;
         }
 
       `);
       } else {
         doc.write(`
-        if (${id}.issues.length) {${prefixStr(id, k)}
+        if (${id2}.issues.length) {${prefixStr(id2, k)}
         }
       `);
         if (optin === "defaulted") {
-          doc.write(`newResult[${k}] = ${id}.value;`);
+          doc.write(`newResult[${k}] = ${id2}.value;`);
         } else {
           doc.write(`
-        if (${id}.value !== undefined || ${isPresent}) {
-          newResult[${k}] = ${id}.value;
+        if (${id2}.value !== undefined || ${isPresent}) {
+          newResult[${k}] = ${id2}.value;
         }
       `);
         }
@@ -30296,26 +30296,26 @@ function extractDefs(ctx, schema) {
     return;
   const idToSchema = /* @__PURE__ */ new Map();
   for (const entry of ctx.seen.entries()) {
-    const id = ctx.metadataRegistry.get(entry[0])?.id;
-    if (id) {
-      const existing = idToSchema.get(id);
+    const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+    if (id2) {
+      const existing = idToSchema.get(id2);
       if (existing && existing !== entry[0]) {
-        throw new Error(`Duplicate schema id "${id}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
+        throw new Error(`Duplicate schema id "${id2}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
       }
-      idToSchema.set(id, entry[0]);
+      idToSchema.set(id2, entry[0]);
     }
   }
   const makeURI = (entry) => {
     const defsSegment = ctx.target === "draft-2020-12" ? "$defs" : "definitions";
     if (ctx.external) {
       const externalId = ctx.external.registry.get(entry[0])?.id;
-      const uriGenerator = ctx.external.uri ?? ((id2) => id2);
+      const uriGenerator = ctx.external.uri ?? ((id3) => id3);
       if (externalId) {
         return { ref: uriGenerator(externalId) };
       }
-      const id = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
-      entry[1].defId = id;
-      return { defId: id, ref: `${uriGenerator("__shared")}#/${defsSegment}/${encodeJSONPointerSegment(id)}` };
+      const id2 = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
+      entry[1].defId = id2;
+      return { defId: id2, ref: `${uriGenerator("__shared")}#/${defsSegment}/${encodeJSONPointerSegment(id2)}` };
     }
     const uriPrefix = `#`;
     const defUriPrefix = `${uriPrefix}/${defsSegment}/`;
@@ -30363,8 +30363,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         continue;
       }
     }
-    const id = ctx.metadataRegistry.get(entry[0])?.id;
-    if (id) {
+    const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+    if (id2) {
       extractToDef(entry);
       continue;
     }
@@ -30597,10 +30597,10 @@ function finalize(ctx, schema) {
   } else {
   }
   if (ctx.external?.uri) {
-    const id = ctx.external.registry.get(schema)?.id;
-    if (!id)
+    const id2 = ctx.external.registry.get(schema)?.id;
+    if (!id2)
       throw new Error("Schema is missing an `id` property");
-    result.$id = ctx.external.uri(id);
+    result.$id = ctx.external.uri(id2);
   }
   assignProps(result, root.defId ? root.schema : root.def ?? root.schema);
   const rootMetaId = ctx.metadataRegistry.get(schema)?.id;
@@ -31206,7 +31206,7 @@ function stringifyKeyNames(bySchema, json2, visited) {
   const values = json2.enum ?? (json2.const !== void 0 ? [json2.const] : void 0);
   if (!numericType && !values?.some((v) => typeof v === "number"))
     return json2;
-  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id, ...rest } = json2;
+  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id: id2, ...rest } = json2;
   if (rest.enum)
     rest.enum = rest.enum.map((v) => typeof v === "number" ? String(v) : v);
   else if (typeof rest.const === "number")
@@ -38774,7 +38774,7 @@ var ExperimentalServerTasks = class {
       if (hasPreviousToolUse) {
         const toolUseIds = new Set(previousContent.filter((c) => c.type === "tool_use").map((c) => c.id));
         const toolResultIds = new Set(lastContent.filter((c) => c.type === "tool_result").map((c) => c.toolUseId));
-        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id) => toolResultIds.has(id))) {
+        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id2) => toolResultIds.has(id2))) {
           throw new Error("ids of tool_result blocks and tool_use blocks from previous message do not match");
         }
       }
@@ -39199,7 +39199,7 @@ var Server = class extends Protocol {
       if (hasPreviousToolUse) {
         const toolUseIds = new Set(previousContent.filter((c) => c.type === "tool_use").map((c) => c.id));
         const toolResultIds = new Set(lastContent.filter((c) => c.type === "tool_result").map((c) => c.toolUseId));
-        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id) => toolResultIds.has(id))) {
+        if (toolUseIds.size !== toolResultIds.size || ![...toolUseIds].every((id2) => toolResultIds.has(id2))) {
           throw new Error("ids of tool_result blocks and tool_use blocks from previous message do not match");
         }
       }
@@ -40495,14 +40495,14 @@ var SiteRuntime = class {
   }
   request(op, payload = {}) {
     if (!this.worker) throw new Error("Site runtime unavailable");
-    const id = ++this.counter;
+    const id2 = ++this.counter;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
-        this.pending.delete(id);
+        this.pending.delete(id2);
         reject(new Error("Site runtime timed out"));
       }, 1e4);
-      this.pending.set(id, { resolve, reject, timer });
-      this.worker.postMessage({ op, id, ...payload });
+      this.pending.set(id2, { resolve, reject, timer });
+      this.worker.postMessage({ op, id: id2, ...payload });
     });
   }
   async close() {
@@ -40517,15 +40517,17 @@ var SiteRuntime = class {
 var VIEW = "ark-play-native-compact/v1";
 function canAct(pub, own2, myId, result) {
   if (!pub || !own2 || result || !own2.alive || pub.paused) return false;
-  if (own2.personalChoice) return true;
+  if (pub.phase === "INFO_CHECK" && pub.rerollVote)
+    return pub.rerollVote.voters.includes(myId) && !pub.rerollVote.agreed.includes(myId);
   if (pub.phase === "INFO_CHECK") return !pub.players.find((p) => p.playerId === myId)?.ready;
+  if (pub.phase === "CUSTOM_CHECK") return !!pub.diyCheck && pub.diyCheck.picks[myId] == null && own2.diyBring == null;
   if (pub.phase === "BAND_DRAFT") return pub.draft?.turn === myId && !pub.draft.picks[myId];
   if (pub.phase === "SP_DRAFT") return pub.sp?.turn === myId && pub.sp.picks[myId] == null;
-  return pub.phase === "PREP" && !own2.ready;
+  return pub.phase === "PREP" && (!own2.ready || !!own2.personalChoice || !!own2.commandDraft);
 }
 function projectNative({ pub, own: own2, myId, result, revision, room, runtime: runtime2, map: map2 }) {
   const tables = runtime2.raw;
-  const label = (id) => tables.chess[id]?.name || tables.tokens[id]?.name || tables.items[id]?.name || id;
+  const label = (id2) => tables.chess[id2]?.name || tables.tokens[id2]?.name || tables.items[id2]?.name || id2;
   const piece = (p) => p && {
     uid: p.uid,
     id: p.id,
@@ -40540,11 +40542,27 @@ function projectNative({ pub, own: own2, myId, result, revision, room, runtime: 
   };
   const offer = (p, index2) => p && { index: index2, id: p.id, name: label(p.id), kind: p.kind, price: p.price, sold: p.sold, frozen: p.frozen };
   const available = [], add = (...names) => available.push(...names);
+  const mode = room.mode === "coop" ? "MULTI" : "SINGLE";
   if (canAct(pub, own2, myId, result)) {
-    if (own2.personalChoice || pub.phase === "SP_DRAFT") add("choice");
-    else if (pub.phase === "INFO_CHECK") add("confirm");
-    else if (pub.phase === "BAND_DRAFT") add("band");
-    else if (pub.phase === "PREP") add("buy", "refresh", "freeze", "levelUp", "sell", "destroy", "equip", "art", "move", "ready");
+    if (pub.phase === "INFO_CHECK") {
+      if (pub.rerollVote) add("rerollVote");
+      else {
+        if (pub.bondChoice) add("bondGroup");
+        add("confirm");
+      }
+    } else if (pub.phase === "CUSTOM_CHECK") add("diyBring");
+    else if (pub.phase === "BAND_DRAFT") {
+      add("band");
+      if (mode === "MULTI" && pub.draft.skipsLeft?.[myId] > 0 && pub.draft.order.some((id2) => id2 !== myId && !pub.draft.picks[id2])) add("bandSkip");
+    } else if (own2.personalChoice || pub.phase === "SP_DRAFT") add("choice");
+    else if (own2.commandDraft) add("commandChoice");
+    else if (pub.phase === "PREP") {
+      add("buy", "refresh", "freeze", "levelUp", "sell", "destroy", "equip", "art", "move");
+      if (room.content?.rules?.unequip === "allow") add("unequip");
+      if (own2.shop.rewardOffer) add("reward");
+      if (own2.command?.usable) add("command");
+      if (own2.canReady) add("ready");
+    }
   }
   const picked = Object.values(pub.draft?.picks || {});
   return { runId: room.code, view: {
@@ -40580,14 +40598,19 @@ function projectNative({ pub, own: own2, myId, result, revision, room, runtime: 
     reward: own2.shop.rewardOffer,
     choices: own2.personalChoice || (pub.phase === "SP_DRAFT" ? pub.sp : null),
     available,
-    draft: pub.phase === "BAND_DRAFT" ? Object.entries(tables.bands).filter(([id, b]) => !picked.includes(id) && (!b.modeTypeList || b.modeTypeList.includes("SINGLE"))).map(([id, b]) => ({ id, name: b.name || id })) : null,
+    command: own2.command,
+    commandDraft: own2.commandDraft,
+    diy: pub.phase === "CUSTOM_CHECK" ? { limits: pub.diyCheck.limits, slots: own2.diy, banned: own2.diyBanned } : null,
+    draft: pub.phase === "BAND_DRAFT" ? Object.entries(tables.bands).filter(([id2, b]) => !picked.includes(id2) && !b.inactiveModeIds?.includes(pub.modeId) && (!b.modeTypeList || b.modeTypeList.includes(mode))).map(([id2, b]) => ({ id: id2, name: b.name || id2 })) : null,
     setup: pub.phase === "INFO_CHECK" ? {
       stage: pub.stageId,
       boss: pub.bossId,
       factions: pub.factions,
       disabledBonds: pub.disabledBonds,
       bannedChess: pub.bannedChess,
-      setupRevision: pub.setupRevision
+      setupRevision: pub.setupRevision,
+      bondChoice: pub.bondChoice,
+      rerollVote: pub.rerollVote
     } : null,
     map: map2,
     bonds: own2.bonds.filter((b) => b.count || b.layers),
@@ -40633,7 +40656,10 @@ var PUBLIC_KEYS = [
   "paused",
   "players",
   "draft",
-  "sp"
+  "sp",
+  "bondChoice",
+  "rerollVote",
+  "diyCheck"
 ];
 var GameClient = class {
   constructor(config2 = {}) {
@@ -40890,7 +40916,7 @@ var GameClient = class {
       if (this.roomClosed) throw new Error("Room closed: " + this.roomClosed + "; waiting stopped. Do not poll or automatically rejoin");
       if (this.siteError) throw new Error(this.siteError + "; recover with ark_view, do not repeat accepted actions");
       if (!this.ws || this.ws.readyState !== wrapper_default.OPEN) throw new Error("Connection lost during settlement; recover with ark_view, do not repeat accepted actions");
-      const oldPrep = readyRound !== void 0 && this.pub?.round === readyRound && this.pub?.phase === "PREP" && !this.own?.personalChoice;
+      const oldPrep = readyRound !== void 0 && this.pub?.round === readyRound && this.pub?.phase === "PREP" && !this.own?.personalChoice && !this.own?.commandDraft;
       if (!waitForStart && !this.room && !this.pub || !oldPrep && canAct(this.pub, this.own, this.myId, this.result)) return;
       await this.changed(signal);
       await this.quiet(signal);
@@ -40899,9 +40925,9 @@ var GameClient = class {
   normalize(action2) {
     const { type, ...args } = action2;
     const message = { t: type === "confirm" ? "g.infoReady" : "g." + type, ...args };
-    if (type === "confirm") message.setupRevision = this.pub.setupRevision;
+    if (type === "confirm" || type === "bondGroup") message.setupRevision ??= this.pub.setupRevision;
     if (type === "ready") message.ready ??= true;
-    if (type === "choice" && this.own.personalChoice) message.choiceId = this.own.personalChoice.id;
+    if (type === "choice" && this.own.personalChoice) message.choiceId ??= this.own.personalChoice.id;
     return message;
   }
   async call(payload, signal) {
@@ -40981,9 +41007,9 @@ var GameClient = class {
         return await this.view();
       }
       if (payload.op === "lookup") {
-        const { kind, id, text = "", limit = 3 } = payload.query, table = this.site.raw[kind];
+        const { kind, id: id2, text = "", limit = 3 } = payload.query, table = this.site.raw[kind];
         if (!table) throw new Error("Unsupported public table");
-        const entries = Object.entries(table).filter(([key, entry]) => id ? key === id : JSON.stringify(entry).toLowerCase().includes(text.toLowerCase())).slice(0, limit).map(([key, entry]) => {
+        const entries = Object.entries(table).filter(([key, entry]) => id2 ? key === id2 : JSON.stringify(entry).toLowerCase().includes(text.toLowerCase())).slice(0, limit).map(([key, entry]) => {
           const fields = [
             "id",
             "name",
@@ -41015,21 +41041,23 @@ var GameClient = class {
       await this.quiet();
       if (payload.revision !== this.revision) return { ...await this.view(), error: "STALE_CLIENT_SNAPSHOT", executed: [] };
       if (!Array.isArray(payload.steps) || payload.steps.length < 1 || payload.steps.length > 8) throw new Error("Expected1..8 explicit steps");
-      for (const step of payload.steps) {
-        const invalid = await this.site.request("validate", { message: this.normalize(step.action) });
+      const messages = payload.steps.map((step) => this.normalize(step.action));
+      for (const message of messages) {
+        const invalid = await this.site.request("validate", { message });
         if (invalid) throw new Error("Unsupported native intent; batch not sent: " + invalid);
       }
       if (payload.revision !== this.revision) return { ...await this.view(), error: "STALE_CLIENT_SNAPSHOT", executed: [] };
       this.revision++;
       const executed = [];
       let readyRound;
-      for (const step of payload.steps) {
+      for (const [i, step] of payload.steps.entries()) {
         signal?.throwIfAborted();
         if (!canAct(this.pub, this.own, this.myId, this.result)) break;
-        const expectedRevision = this.revision, choiceId = this.own?.personalChoice?.id;
-        const phase = this.pub.phase, round = this.pub.round, message = this.normalize(step.action);
+        const expectedRevision = this.revision;
+        const phase = this.pub.phase, round = this.pub.round, message = messages[i];
         const invalid = await this.site.request("validate", { message });
         if (invalid) throw new Error("Unsupported native intent: " + invalid);
+        const choice = this.own.personalChoice?.id, draft = this.own.commandDraft?.id, vote = this.pub.rerollVote?.id;
         try {
           await this.request(message, expectedRevision, signal);
           executed.push({ action: step.action, reason: step.reason, accepted: true });
@@ -41040,7 +41068,7 @@ var GameClient = class {
           break;
         }
         await this.quiet();
-        if (choiceId !== this.own?.personalChoice?.id || readyRound !== void 0 || this.pub.phase !== phase || this.pub.round !== round || this.result || !canAct(this.pub, this.own, this.myId, this.result)) break;
+        if (readyRound !== void 0 || this.pub.phase !== phase || this.pub.round !== round || this.result || choice !== this.own?.personalChoice?.id || draft !== this.own?.commandDraft?.id || vote !== this.pub.rerollVote?.id || !canAct(this.pub, this.own, this.myId, this.result)) break;
       }
       await this.settle(signal, readyRound);
       return { ...await this.view(), executed, ...!executed.length ? { notice: "\u5F53\u524D\u6CA1\u6709\u53EF\u63D0\u4EA4\u7684\u73A9\u5BB6\u51B3\u7B56\uFF1B\u672C\u6279\u672A\u6267\u884C\uFF0C\u8BF7\u4F9D\u636E\u65B0\u5C40\u9762\u91CD\u65B0\u9009\u62E9\u3002" } : {} };
@@ -41089,6 +41117,9 @@ function render(reply, previous = null, force = false) {
     temp: ["\u6682\u5B58", v.temp.map(one).join("\uFF1B")],
     shop: ["\u5546\u5E97", v.shop.map((p, i) => p ? `${i}:${p.name} ${p.price}\u94B1${p.sold ? "[\u552E\u51FA]" : ""}${p.frozen ? "[\u51BB]" : ""}` : `${i}:\u7A7A`).join("\uFF1B")],
     reward: ["\u5956\u52B1", v.reward ? short(v.reward) : "\u65E0"],
+    command: ["\u6307\u6325", v.command ? short(v.command) : "\u65E0"],
+    commandDraft: ["\u6307\u6325\u9009\u62E9", v.commandDraft ? short(v.commandDraft) : "\u65E0"],
+    diy: ["\u81EA\u7F16", v.diy ? short(v.diy) : "\u65E0"],
     choices: ["\u9009\u62E9", v.choices ? short(v.choices) : "\u65E0"],
     draft: ["\u7B56\u7565", v.draft ? v.draft.map((x) => `${x.id}:${x.name}`).join("\uFF1B") : "\u65E0"],
     map: ["\u843D\u70B9", `${v.map.field} ` + ["melee", "ranged"].map((k) => `${k}:` + v.map.cells.filter((c) => c.kind === k).map((c) => `${c.row},${c.col}`).join(" ")).join("\uFF1B")],
@@ -41099,7 +41130,7 @@ function render(reply, previous = null, force = false) {
   };
   for (const [key, [title, value]] of Object.entries(sections)) {
     if (!full && JSON.stringify(v[key]) === JSON.stringify(previous[key])) continue;
-    if (full && ["reward", "choices", "draft"].includes(key) && value === "\u65E0") continue;
+    if (full && value === "\u65E0") continue;
     if (!value) continue;
     lines.push(`${title}: ${value}`);
   }
@@ -41116,22 +41147,37 @@ function render(reply, previous = null, force = false) {
 // node_modules/@arkstrongholdrl/ark-play-core/src/tools.mjs
 var uid = external_exports.number().int().positive();
 var index = external_exports.number().int().nonnegative();
+var id = external_exports.string().min(1).max(64).regex(/^[A-Za-z0-9_.:-]+$/);
+var commandTarget = external_exports.union([
+  external_exports.strictObject({}),
+  external_exports.strictObject({ uid }),
+  external_exports.strictObject({ slot: index.max(15) }),
+  external_exports.strictObject({ row: index, col: index })
+]);
 var action = external_exports.discriminatedUnion("type", [
-  external_exports.object({ type: external_exports.literal("confirm") }),
-  external_exports.object({ type: external_exports.literal("band"), bandId: external_exports.string().min(1).max(100) }),
-  external_exports.object({ type: external_exports.literal("choice"), idx: index }),
+  external_exports.object({ type: external_exports.literal("confirm"), setupRevision: index.optional() }),
+  external_exports.object({ type: external_exports.literal("bondGroup"), idx: index.max(1), setupRevision: index.optional() }),
+  external_exports.object({ type: external_exports.literal("rerollVote"), voteId: uid, agree: external_exports.boolean() }),
+  external_exports.object({ type: external_exports.literal("band"), bandId: id }),
+  external_exports.object({ type: external_exports.literal("bandSkip") }),
+  external_exports.object({ type: external_exports.literal("diyBring"), slots: external_exports.array(id).max(12) }),
+  external_exports.object({ type: external_exports.literal("command"), effectId: id, target: commandTarget }),
+  external_exports.object({ type: external_exports.literal("commandChoice"), choiceId: id, idx: index.max(2) }),
+  external_exports.object({ type: external_exports.literal("choice"), idx: index, choiceId: id.optional() }),
   external_exports.object({ type: external_exports.literal("buy"), slot: index }),
   external_exports.object({ type: external_exports.literal("reward"), idx: index }),
   ...["refresh", "freeze", "levelUp"].map((t) => external_exports.object({ type: external_exports.literal(t) })),
   ...["sell", "destroy"].map((t) => external_exports.object({ type: external_exports.literal(t), uid })),
   external_exports.object({ type: external_exports.literal("equip"), itemUid: uid, targetUid: uid, replaceUid: uid.nullable().optional() }),
+  external_exports.object({ type: external_exports.literal("unequip"), itemUid: uid }),
   external_exports.object({ type: external_exports.literal("art"), itemUid: uid, row: index, col: index, dir: external_exports.enum(["RIGHT", "LEFT", "UP", "DOWN"]).optional() }),
   external_exports.object({
     type: external_exports.literal("move"),
     uid,
     to: external_exports.discriminatedUnion("area", [
       external_exports.object({ area: external_exports.literal("board"), row: index, col: index }),
-      external_exports.object({ area: external_exports.literal("hand"), idx: index })
+      external_exports.object({ area: external_exports.literal("hand"), idx: index }),
+      external_exports.object({ area: external_exports.literal("temp"), idx: index })
     ]),
     dir: external_exports.enum(["RIGHT", "LEFT", "UP", "DOWN"]).optional()
   }),
@@ -41151,7 +41197,7 @@ function createTools(config2 = {}) {
     {
       name: "ark_start",
       description: "\u5F00\u5355\u4EBA\u5C40\uFF0C\u6216\u6309 roomCode \u52A0\u5165\u5DF2\u6709\u623F\u95F4\u5E76\u51C6\u5907\u3002\u7B49\u5F85\u623F\u4E3B\u5F00\u59CB\u3001\u961F\u53CB\u53CA\u81EA\u5DF1\u7684\u51B3\u7B56\u65F6\u673A\u65F6\uFF0C\u672C\u6B21\u8C03\u7528\u4FDD\u6301\u6302\u8D77\uFF0C\u7531 WS \u4E8B\u4EF6\u5524\u9192\u540E\u8FD4\u56DE\uFF1B\u4E0D\u8981\u8F6E\u8BE2\u6216\u91CD\u590D\u5F00\u5C40\u3002\u623F\u95F4\u53F7\u7559\u7A7A\u5F00\u5355\u4EBA\u5C40\uFF1B\u52A0\u5165\u65F6\u96BE\u5EA6\u7531\u623F\u95F4\u51B3\u5B9A\u3002",
-      schema: external_exports.object({ difficulty: external_exports.enum(["ABYSS", "NORMAL", "HARD"]).default("ABYSS"), roomCode: external_exports.string().trim().toUpperCase().regex(/^(?:[A-Z0-9]{4})?$/).optional().describe("\u56DB\u4F4D\u623F\u95F4\u53F7\uFF1B\u7701\u7565\u4F7F\u7528\u5BA2\u6237\u7AEF\u914D\u7F6E\uFF0C\u7A7A\u5B57\u7B26\u4E32\u5F00\u5355\u4EBA\u5C40") }),
+      schema: external_exports.object({ difficulty: external_exports.enum(["ABYSS", "NORMAL", "HARD", "FUNNY"]).default("ABYSS"), roomCode: external_exports.string().trim().toUpperCase().regex(/^(?:[A-Z0-9]{4})?$/).optional().describe("\u56DB\u4F4D\u623F\u95F4\u53F7\uFF1B\u7701\u7565\u4F7F\u7528\u5BA2\u6237\u7AEF\u914D\u7F6E\uFF0C\u7A7A\u5B57\u7B26\u4E32\u5F00\u5355\u4EBA\u5C40") }),
       execute: async (args, signal) => show(await client.call({ op: "start", difficulty: args.difficulty, roomCode: args.roomCode ?? client.config.roomCode }, signal), true)
     },
     {
@@ -41279,7 +41325,7 @@ var package_default = {
     package: "node tools/package.mjs"
   },
   dependencies: {
-    "@arkstrongholdrl/ark-play-core": "https://codeload.github.com/ArkStrongholdRL/ark-play-core/tar.gz/7450e17f37138e9d3a8636b1f345e094a98b1693",
+    "@arkstrongholdrl/ark-play-core": "https://codeload.github.com/ArkStrongholdRL/ark-play-core/tar.gz/7ca7e5e85477babacc7a4fb079bc9138681a05c0",
     "@modelcontextprotocol/sdk": "1.32.1"
   },
   devDependencies: {

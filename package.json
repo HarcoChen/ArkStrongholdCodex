@@ -16,7 +16,7 @@
     "package": "node tools/package.mjs"
   },
   "dependencies": {
-    "@arkstrongholdrl/ark-play-core": "https://codeload.github.com/ArkStrongholdRL/ark-play-core/tar.gz/7450e17f37138e9d3a8636b1f345e094a98b1693",
+    "@arkstrongholdrl/ark-play-core": "https://codeload.github.com/ArkStrongholdRL/ark-play-core/tar.gz/7ca7e5e85477babacc7a4fb079bc9138681a05c0",
     "@modelcontextprotocol/sdk": "1.32.1"
   },
   "devDependencies": {
